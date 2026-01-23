@@ -1,15 +1,15 @@
 import * as API from "../services/url";
 import { accountsInstance, verifyAccountsInstance } from "./axiosinstance";
 
-const getRequest = async (url, params = {}) => {
-  const res = await accountsInstance.get(url, { params });
-  return res;
-};
+// const getRequest = async (url, params = {}) => {
+//   const res = await accountsInstance.get(url, { params });
+//   return res;
+// };
 
-const vGetRequest = async (url, params = {}) => {
-  const res = await verifyAccountsInstance.get(url, { params });
-  return res;
-};
+// const vGetRequest = async (url, params = {}) => {
+//   const res = await verifyAccountsInstance.get(url, { params });
+//   return res;
+// };
 
 const postRequest = async (url, body) => {
   const res = await accountsInstance.post(url, body);

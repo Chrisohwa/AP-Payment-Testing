@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import { Box, Button, Grid, GridItem, Heading, VStack } from "@chakra-ui/react";
+import { Box, Button, Grid, Heading, } from "@chakra-ui/react";
 import { toast } from "sonner";
 import Fields from "../../common/Fields";
 import { useCreateOrder } from "../../services/query";
@@ -24,7 +24,7 @@ const CreateOrder = () => {
     onSuccess: (res) => {
       const response = res.data.responseData;
       // console.log(response)
-      setIsSuccess(response?.status == "success"? "true" :"false")
+      setIsSuccess(response?.status === "success"? "true" :"false")
       setTransactionRef(response?.data?.order?.reference);
       setProccessRef(response?.data?.order?.processorReference);
       toast.success("Order created successfully!", {

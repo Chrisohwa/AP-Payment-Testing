@@ -1,7 +1,6 @@
 import { lazy } from "react";
 import WithSuspense from "../loader/WithSuspense";
 import { PATHS } from "./constants";
-import { Navigate } from "react-router-dom";
 import NotFound from "../common/NotFound"
 
 

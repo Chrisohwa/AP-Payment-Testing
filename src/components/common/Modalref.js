@@ -1,6 +1,5 @@
 import {
   Box,
-  Button,
   Text,
   VStack,
   Image,
@@ -29,14 +28,14 @@ const Modalref = ({ isSuccess, isClosed, transactionRef, proccessRef, descriptio
                 <Dialog.Header>
                   <Dialog.Title>
                     <HStack spacing={2}>
-                      <Text>{description == "payment"? "Payment Sucessfull!!!" : "Order Created Successfully!"}</Text>
+                      <Text>{description === "payment"? "Payment Sucessfull!!!" : "Order Created Successfully!"}</Text>
                       <Image src="/checkcircle.svg" w="30px" h="30px" />
                     </HStack>
                   </Dialog.Title>
                 </Dialog.Header>
                 <Dialog.Body>
                   <VStack spacing={4} align="stretch">
-                   {description == "order" && <Box>
+                   {description === "order" && <Box>
                       <Text fontWeight="bold" mb={1}>
                         Processing Reference:
                       </Text>
@@ -53,7 +52,7 @@ const Modalref = ({ isSuccess, isClosed, transactionRef, proccessRef, descriptio
                     </Box>}
                     <Box>
                       <Text fontWeight="bold" mb={1}>
-                        {description == "payment"? "Payment Reference:": "Transaction Reference:"}
+                        {description === "payment"? "Payment Reference:": "Transaction Reference:"}
                       </Text>
                       <Text
                         fontSize="lg"
@@ -69,7 +68,7 @@ const Modalref = ({ isSuccess, isClosed, transactionRef, proccessRef, descriptio
                     </Box>
 
                     <Text color="gray.600">
-                     {description == "payment"?"Payment completed successfully": "Your order has been created successfully. Please save the transaction reference for your records."}
+                     {description === "payment"?"Payment completed successfully": "Your order has been created successfully. Please save the transaction reference for your records."}
                     </Text>
                   </VStack>
                 </Dialog.Body>

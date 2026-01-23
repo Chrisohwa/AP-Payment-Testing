@@ -21,7 +21,7 @@ const PayOrderNoAuth = () => {
     onSuccess: (res) => {
       const response = res.data.responseData;
       // console.log(response)
-      setIsSuccess(response?.status == "success" ? "true" : "false");
+      setIsSuccess(response?.status === "success" ? "true" : "false");
       setTransactionRef(response?.data?.paymentDetail?.paymentReference);
       setProccessRef(response?.data?.order?.processorReference);
       toast.success("Payment processed successfully!");

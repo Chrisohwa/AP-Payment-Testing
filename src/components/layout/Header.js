@@ -1,11 +1,11 @@
 import React from "react";
-import { Flex, Box, Image, Text, useMediaQuery } from "@chakra-ui/react";
+import { Flex, Box, Image, Text } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const navigate = useNavigate();
-  const [isMobile] = useMediaQuery("(max-width: 1200px)");
+  // const [isMobile] = useMediaQuery("(max-width: 1200px)");
 
   return (
     <Box

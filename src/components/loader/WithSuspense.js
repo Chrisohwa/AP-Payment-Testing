@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import { Flex, ProgressCircle } from "@chakra-ui/react";
-import { color } from "framer-motion";
+// import { color } from "framer-motion";
 
 const Loader = () => {
   return (

@@ -43,7 +43,7 @@ const onResponse = (response) => {
 };
 
 const onResponseError = async (error) => {
-  const statusCode = error.response?.status;
+  // const statusCode = error.response?.status;
   // if (statusCode === 401) {
   //   sessionStorage.clear();
   //   localStorage.clear();

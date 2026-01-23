@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
 import Header from "../layout/Header";
-import Footer from "../layout/Footer";
+// import Footer from "../layout/Footer";
 import {
   Box,
   Grid,
   Image,
-  useMediaQuery,
   Text,
   VStack,
 } from "@chakra-ui/react";
@@ -16,7 +15,7 @@ import { FaRegCreditCard } from "react-icons/fa6";
 import { FaHome } from "react-icons/fa";
 
 const PageLayout = ({ children }) => {
-  const [isMobile] = useMediaQuery("(max-width: 768px)");
+  // const [isMobile] = useMediaQuery("(max-width: 768px)");
   const { pathname } = useLocation();
   const [active, setActive] = useState(pathname); // Fixed: was const instead of useState
   const navigate = useNavigate();

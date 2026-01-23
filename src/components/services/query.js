@@ -1,17 +1,17 @@
-import { useMutation, useQuery } from "react-query";
+import { useMutation } from "react-query";
 import { payOrder, createOrder, verifyOrder, transfer, payOrderNoAuth } from "./api";
 
-const useDataQuery = (queryFn, queryKey, queryParam = null, options = {}) => {
-  const { data, isLoading, refetch, isSuccess } = useQuery(
-    queryParam ? [queryKey, queryParam] : [queryKey],
-    () => queryFn(...(Array.isArray(queryParam) ? queryParam : [queryParam])),
-    {
-      enabled: options.enabled ?? !!queryParam,
-      ...options,
-    }
-  );
-  return { data, isLoading, refetch, isSuccess };
-};
+// const useDataQuery = (queryFn, queryKey, queryParam = null, options = {}) => {
+//   const { data, isLoading, refetch, isSuccess } = useQuery(
+//     queryParam ? [queryKey, queryParam] : [queryKey],
+//     () => queryFn(...(Array.isArray(queryParam) ? queryParam : [queryParam])),
+//     {
+//       enabled: options.enabled ?? !!queryParam,
+//       ...options,
+//     }
+//   );
+//   return { data, isLoading, refetch, isSuccess };
+// };
 
 const useDataMutation = (mutationFn, mutationKey, options = {}) => {
   const { mutate, isLoading, data } = useMutation(mutationFn, {

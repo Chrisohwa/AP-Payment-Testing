@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Button, Flex, Heading, Text, Container } from "@chakra-ui/react";
+import { Button, Flex, Heading, Text, Container } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
 
 const NotFound = () => {
