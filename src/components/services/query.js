@@ -1,5 +1,11 @@
-import { useMutation } from "react-query";
-import { payOrder, createOrder, verifyOrder, transfer, payOrderNoAuth } from "./api";
+import { useMutation } from "@tanstack/react-query";
+import {
+  payOrder,
+  createOrder,
+  verifyOrder,
+  transfer,
+  payOrderNoAuth,
+} from "./api";
 
 // const useDataQuery = (queryFn, queryKey, queryParam = null, options = {}) => {
 //   const { data, isLoading, refetch, isSuccess } = useQuery(
@@ -14,11 +20,13 @@ import { payOrder, createOrder, verifyOrder, transfer, payOrderNoAuth } from "./
 // };
 
 const useDataMutation = (mutationFn, mutationKey, options = {}) => {
-  const { mutate, isLoading, data } = useMutation(mutationFn, {
-    mutationKey,
+  const { mutate, isPending, data, isError, error, isSuccess } = useMutation({
+    mutationFn,
+    mutationKey: [mutationKey],
     ...options,
   });
-  return { mutate, isLoading, data };
+  
+  return { mutate, isPending, data, isError, error, isSuccess };
 };
 
 export const useCreateOrder = (options) =>
