@@ -19,11 +19,19 @@ const PayOrder = () => {
   const { mutate: payOrder, isLoading } = usePayOrder({
     onSuccess: (res) => {
       const response = res.data.responseData;
-      // console.log(response)
       setIsSuccess(response?.status === "success" ? "true" : "false");
       setTransactionRef(response?.data?.paymentDetail?.paymentReference);
       setProccessRef(response?.data?.order?.processorReference);
       toast.success("Payment processed successfully!");
+      const redirectUrl = response?.data?.paymentDetail?.redirectUrl;
+      console.log(redirectUrl)
+
+      if (redirectUrl) {
+        setTimeout(() => {
+          // window.open(redirectUrl, "_blank");
+          window.location.href = redirectUrl;
+        }, 2000);
+      }
     },
     onError: (error) => {
       toast.error(error?.message || "Failed to process payment");
